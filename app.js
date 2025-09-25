@@ -16,8 +16,23 @@ const ToDoList = {
       task.order = order;
     }
   },
-  sortTasksByorder() {
+  sortTasksByOrder() {
     this.tasks.sort((task1, task2) => task1.order - task2.order);
   },
 };
 
+const newTask = {
+  tasks: [
+    {
+      id: 1,
+      name: "тест",
+      description: "описание",
+      order: 0,
+    },
+  ],
+};
+
+newTask.addTask = ToDoList.addTask.bind(newTask);
+newTask.delTaskById = ToDoList.delTaskById.bind(newTask);
+newTask.updateNameorderById = ToDoList.updateNameorderById.bind(newTask);
+newTask.sortTasksByOrder = ToDoList.sortTasksByOrder.bind(newTask);
